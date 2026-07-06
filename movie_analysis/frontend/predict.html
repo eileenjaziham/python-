@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Grand Movie Hotel - 高分预测</title>
+    <link rel="stylesheet" href="css/style.css?v=grand-hotel-20260612">
+</head>
+<body>
+    <header class="navbar">
+        <div class="brand">Grand Movie Hotel</div>
+        <nav class="nav-links">
+            <a href="index.html">首页</a>
+            <a href="movies.html">电影数据</a>
+            <a href="charts.html">可视化分析</a>
+            <a class="active" href="predict.html">高分预测</a>
+            <a href="jiangwen.html">电影大师 Agent</a>
+        </nav>
+    </header>
+
+    <main class="container">
+        <h1 class="page-title">电影评分前台服务台</h1>
+        <p class="subtitle">输入上映年份、类型、地区与参评人数，查看一部电影是否具备高分入住资格。</p>
+        <div class="predict-layout">
+            <form id="predictForm" class="panel">
+                <div class="form-group">
+                    <label for="year">上映年份</label>
+                    <input id="year" type="number" value="2010" min="1900" max="2030" required>
+                </div>
+                <div class="form-group">
+                    <label for="genre">电影类型</label>
+                    <input id="genre" type="text" value="剧情" required>
+                </div>
+                <div class="form-group">
+                    <label for="country">国家 / 地区</label>
+                    <input id="country" type="text" value="中国" required>
+                </div>
+                <div class="form-group">
+                    <label for="voteCount">评价人数</label>
+                    <input id="voteCount" type="number" value="500000" min="0" required>
+                </div>
+                <button class="btn" type="submit">开始预测</button>
+                <div id="message" class="message"></div>
+            </form>
+
+            <section class="panel">
+                <div class="result-box">
+                    <div>
+                        <div id="resultTitle" class="result-title">等待入住评级</div>
+                        <div id="resultProb" class="result-prob">请输入信息并点击“开始预测”</div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <script src="js/predict.js?v=grand-hotel-20260612"></script>
+</body>
+</html>

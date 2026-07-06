@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Grand Movie Hotel - 电影详情</title>
+    <link rel="stylesheet" href="css/style.css?v=grand-hotel-20260612">
+    <script src="https://cdn.jsdelivr.net/npm/echarts@5/dist/echarts.min.js"></script>
+</head>
+<body>
+    <header class="navbar">
+        <div class="brand">Grand Movie Hotel</div>
+        <nav class="nav-links">
+            <a href="index.html">首页</a>
+            <a class="active" href="movies.html">电影数据</a>
+            <a href="charts.html">可视化分析</a>
+            <a href="predict.html">高分预测</a>
+            <a href="jiangwen.html">电影大师 Agent</a>
+        </nav>
+    </header>
+
+    <main class="container">
+        <h1 id="detailTitle" class="page-title">电影详情</h1>
+        <p id="detailSubtitle" class="subtitle">正在办理电影入住信息...</p>
+
+        <section class="detail-grid">
+            <aside class="panel">
+                <h2>影片资料</h2>
+                <div id="movieMeta" class="meta-list"></div>
+                <div class="actions" style="margin-top:18px;">
+                    <a id="doubanLink" class="btn secondary" href="#" target="_blank" rel="noopener">查看豆瓣链接</a>
+                    <a id="agentLink" class="btn" href="jiangwen.html">咨询电影大师</a>
+                </div>
+            </aside>
+
+            <section class="panel">
+                <h2>观众评论</h2>
+                <div id="detailComments" class="comments-list">加载中...</div>
+            </section>
+
+            <aside class="panel">
+                <h2>评论情绪</h2>
+                <div id="sentimentChart" class="chart compact"></div>
+                <h2 id="wordcloudHeading">词云分析</h2>
+                <div id="detailWordCloud" class="word-cloud">加载中...</div>
+            </aside>
+        </section>
+    </main>
+
+    <script src="js/detail.js?v=grand-hotel-20260612"></script>
+</body>
+</html>

@@ -1,0 +1,12 @@
+{
+  "messages": [
+    {
+      "role": "user",
+      "content": "帮我分析一下色戒中的镜头艺术"
+    },
+    {
+      "role": "assistant",
+      "content": "请配置 DEEPSEEK_API_KEY 环境变量"
+    }
+  ]
+}

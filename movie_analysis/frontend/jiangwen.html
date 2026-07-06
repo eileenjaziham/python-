@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Grand Movie Hotel - 电影大师 Agent</title>
+    <link rel="stylesheet" href="css/style.css?v=grand-hotel-20260612">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-brand">
+            <h1>Grand Movie Hotel</h1>
+        </div>
+        <div class="nav-links">
+            <a href="index.html">首页</a>
+            <a href="movies.html">电影数据</a>
+            <a href="charts.html">可视化分析</a>
+            <a href="predict.html">高分预测</a>
+            <a href="jiangwen.html" class="active">电影大师 Agent</a>
+        </div>
+        <button class="logout-btn" id="logoutBtn">退出</button>
+    </nav>
+
+    <main class="container">
+        <h1 class="page-title">Movie Concierge</h1>
+        <p class="subtitle">电影大师 Agent，为你生成影评分析、电影推荐与引用依据。</p>
+
+        <div class="error-message" id="errorMessage"></div>
+
+        <section class="agent-layout">
+            <aside class="panel agent-panel">
+                <h2>电影信息卡片</h2>
+                <p>可咨询影片主题、风格、评分倾向、适合人群和推荐理由。</p>
+                <div class="actions">
+                    <button class="btn secondary" type="button">查看引用依据</button>
+                </div>
+            </aside>
+
+            <section class="chat-container agent-panel">
+                <div class="chat-header" style="padding:18px;border-bottom:1px solid rgba(255,242,223,0.22);">
+                    <h2 style="margin:0;">电影大师 Agent</h2>
+                    <p style="margin:4px 0 0;">Grand Movie Hotel Concierge</p>
+                </div>
+                <div class="chat-messages" id="chatMessages">
+                    <div class="message assistant">
+                        欢迎来到电影礼宾部。我可以帮你推荐影片、分析口碑、解释评分，并结合知识库给出引用依据。
+                    </div>
+                </div>
+                <div class="chat-input">
+                    <textarea id="messageInput" placeholder="咨询电影大师..." rows="2"></textarea>
+                    <button id="sendBtn">咨询电影大师</button>
+                </div>
+            </section>
+
+            <aside class="panel agent-panel">
+                <h2>引用资料 / 评论证据</h2>
+                <p>Agent 会优先结合电影知识库、评论与标签数据回答。需要更具体的依据时，可以直接询问某部电影。</p>
+                <div class="actions">
+                    <button class="btn secondary" type="button">生成影评分析</button>
+                </div>
+            </aside>
+        </section>
+
+        <div class="quick-questions">
+            <div class="quick-question">推荐几部高分科幻电影</div>
+            <div class="quick-question">最近有什么好看的电影？</div>
+            <div class="quick-question">《肖申克的救赎》为什么经典？</div>
+            <div class="quick-question">IMDB 评分最高的电影有哪些？</div>
+            <div class="quick-question">给我推荐一部适合周末看的电影</div>
+        </div>
+    </main>
+
+    <script src="js/jiangwen.js?v=grand-hotel-20260612"></script>
+</body>
+</html>

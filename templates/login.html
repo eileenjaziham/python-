@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>登录 - 电影数据分析系统</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        .login-container {
+            background: white;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+            width: 400px;
+        }
+        h1 { text-align: center; color: #333; margin-bottom: 30px; }
+        .form-group { margin-bottom: 20px; }
+        label { display: block; margin-bottom: 5px; color: #555; }
+        input {
+            width: 100%; padding: 12px; border: 1px solid #ddd;
+            border-radius: 5px; font-size: 14px;
+        }
+        input:focus { outline: none; border-color: #667eea; }
+        .btn {
+            width: 100%; padding: 12px; background: #667eea;
+            color: white; border: none; border-radius: 5px;
+            font-size: 16px; cursor: pointer; margin-top: 10px;
+        }
+        .btn:hover { background: #5568d3; }
+        .btn-register { background: #764ba2; }
+        .btn-register:hover { background: #653d91; }
+        .message { padding: 10px; border-radius: 5px; margin-bottom: 15px; display: none; }
+        .message.error { background: #fee; color: #c33; }
+        .message.success { background: #efe; color: #3c3; }
+        .link { text-align: center; margin-top: 15px; }
+        .link a { color: #667eea; text-decoration: none; }
+    </style>
+</head>
+<body>
+    <div class="login-container">
+        <h1>电影数据分析系统</h1>
+        <div id="message" class="message"></div>
+        <form id="loginForm">
+            <div class="form-group">
+                <label>用户名</label>
+                <input type="text" name="username" required>
+            </div>
+            <div class="form-group">
+                <label>密码</label>
+                <input type="password" name="password" required>
+            </div>
+            <button type="submit" class="btn">登录</button>
+            <button type="button" class="btn btn-register" onclick="showRegister()">注册</button>
+        </form>
+        <div class="link">
+            <a href="/">返回首页</a>
+        </div>
+    </div>
+
+    <script>
+        function showMessage(msg, type) {
+            const msgDiv = document.getElementById('message');
+            msgDiv.textContent = msg;
+            msgDiv.className = 'message ' + type;
+            msgDiv.style.display = 'block';
+        }
+
+        function showRegister() {
+            const form = document.getElementById('loginForm');
+            form.innerHTML = `
+                <div class="form-group">
+                    <label>用户名</label>
+                    <input type="text" name="username" required>
+                </div>
+                <div class="form-group">
+                    <label>密码</label>
+                    <input type="password" name="password" required>
+                </div>
+                <button type="button" class="btn" onclick="doRegister()">注册</button>
+                <button type="button" class="btn btn-register" onclick="location.reload()">返回登录</button>
+            `;
+        }
+
+        async function doRegister() {
+            const username = document.querySelector('input[name="username"]').value;
+            const password = document.querySelector('input[name="password"]').value;
+
+            const res = await fetch('/api/register', {
+                method: 'POST',
+                headers: {'Content-Type': 'application/json'},
+                body: JSON.stringify({username, password})
+            });
+            const data = await res.json();
+
+            if (data.code === 200) {
+                showMessage('注册成功，请登录', 'success');
+                setTimeout(() => location.reload(), 1500);
+            } else {
+                showMessage(data.message, 'error');
+            }
+        }
+
+        document.getElementById('loginForm').onsubmit = async (e) => {
+            e.preventDefault();
+            const formData = new FormData(e.target);
+            const res = await fetch('/api/login', {
+                method: 'POST',
+                headers: {'Content-Type': 'application/json'},
+                body: JSON.stringify({
+                    username: formData.get('username'),
+                    password: formData.get('password')
+                })
+            });
+            const data = await res.json();
+
+            if (data.code === 200) {
+                location.href = '/';
+            } else {
+                showMessage(data.message, 'error');
+            }
+        };
+    </script>
+</body>
+</html>

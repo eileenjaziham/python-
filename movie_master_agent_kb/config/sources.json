@@ -1,0 +1,7 @@
+{
+  "course_movies_csv": "../movie_analysis/data/movies.csv",
+  "course_comments_csv": "../movie_analysis/data/comments.csv",
+  "raw_movies_jsonl": "data/raw/movies.jsonl",
+  "processed_movies_jsonl": "data/processed/movies_for_agent.jsonl",
+  "knowledge_docs_dir": "data/knowledge_docs"
+}

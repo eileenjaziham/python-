@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Grand Movie Hotel - 电影数据分析与评分预测系统</title>
+    <link rel="stylesheet" href="css/style.css?v=grand-hotel-20260612">
+    <script src="https://cdn.jsdelivr.net/npm/echarts@5/dist/echarts.min.js"></script>
+</head>
+<body>
+    <header class="navbar">
+        <div class="brand">Grand Movie Hotel</div>
+        <nav class="nav-links">
+            <a class="active" href="index.html">首页</a>
+            <a href="movies.html">电影数据</a>
+            <a href="charts.html">可视化分析</a>
+            <a href="predict.html">高分预测</a>
+            <a href="jiangwen.html">电影大师 Agent</a>
+            <a href="login.html">退出</a>
+        </nav>
+    </header>
+
+    <main class="container">
+        <h1 class="page-title">Welcome to Grand Movie Hotel</h1>
+        <p class="subtitle">在电影数据中办理一场关于评分、热度与口碑的入住</p>
+
+        <section class="cards">
+            <div class="card"><div class="label">电影总数</div><div id="totalMovies" class="value">--</div></div>
+            <div class="card"><div class="label">平均评分</div><div id="avgRating" class="value">--</div></div>
+            <div class="card"><div class="label">最高评分电影</div><div id="topMovie" class="value" style="font-size:22px;">--</div></div>
+            <div class="card"><div class="label">总参评人数</div><div id="totalVotes" class="value">--</div></div>
+            <div class="card"><div class="label">评论总数</div><div id="commentCount" class="value">--</div></div>
+            <div class="card"><div class="label">类型数量</div><div id="genreCount" class="value">--</div></div>
+        </section>
+
+        <section class="charts-grid">
+            <section class="panel chart-panel">
+                <h2>热门电影排行</h2>
+                <div id="homeHotChart" class="chart"></div>
+            </section>
+            <section class="panel chart-panel">
+                <h2>高分电影排行</h2>
+                <div id="homeTopChart" class="chart"></div>
+            </section>
+            <section class="panel chart-panel">
+                <h2>评分与热度象限</h2>
+                <div id="homeScatterChart" class="chart"></div>
+            </section>
+            <section class="panel chart-panel">
+                <h2>年份趋势</h2>
+                <div id="homeYearTrendChart" class="chart"></div>
+            </section>
+        </section>
+
+        <section class="panel" style="margin-top:18px;">
+            <h2>酒店大堂导航</h2>
+            <div class="actions">
+                <a class="btn" href="movies.html">查看电影登记册</a>
+                <a class="btn" href="charts.html">进入数据沙龙</a>
+                <a class="btn" href="predict.html">前台评分预测</a>
+                <a class="btn" href="jiangwen.html">咨询电影礼宾部</a>
+            </div>
+        </section>
+    </main>
+
+    <script src="js/charts.js?v=grand-hotel-20260612"></script>
+    <script>loadHomeStats();</script>
+</body>
+</html>

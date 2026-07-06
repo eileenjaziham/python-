@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Grand Movie Hotel - 可视化分析</title>
+    <link rel="stylesheet" href="css/style.css?v=grand-hotel-20260612">
+    <script src="https://cdn.jsdelivr.net/npm/echarts@5/dist/echarts.min.js"></script>
+</head>
+<body>
+    <header class="navbar">
+        <div class="brand">Grand Movie Hotel</div>
+        <nav class="nav-links">
+            <a href="index.html">首页</a>
+            <a href="movies.html">电影数据</a>
+            <a class="active" href="charts.html">可视化分析</a>
+            <a href="predict.html">高分预测</a>
+            <a href="jiangwen.html">电影大师 Agent</a>
+        </nav>
+    </header>
+
+    <main class="container">
+        <h1 class="page-title">电影数据沙龙</h1>
+        <p class="subtitle">用酒红、金色、粉色与奶油白重新阅读类型、年代、热度、导演影响力和口碑结构。</p>
+
+        <section class="charts-grid wide">
+            <section class="panel chart-panel">
+                <h2>评分分布</h2>
+                <div id="ratingDistributionChart" class="chart"></div>
+            </section>
+            <section class="panel chart-panel">
+                <h2>年份趋势</h2>
+                <div id="yearTrendChart" class="chart"></div>
+            </section>
+            <section class="panel chart-panel">
+                <h2>类型平均评分</h2>
+                <div id="genreAvgChart" class="chart"></div>
+            </section>
+            <section class="panel chart-panel">
+                <h2>地区电影数量</h2>
+                <div id="countryCountChart" class="chart"></div>
+            </section>
+            <section class="panel chart-panel">
+                <h2>热门电影 Top10</h2>
+                <div id="hotMoviesChart" class="chart"></div>
+            </section>
+            <section class="panel chart-panel">
+                <h2>高分电影 Top10</h2>
+                <div id="topRatingChart" class="chart"></div>
+            </section>
+            <section class="panel chart-panel span-2">
+                <h2>评分与热度象限</h2>
+                <div id="scatterChart" class="chart tall"></div>
+            </section>
+            <section class="panel chart-panel">
+                <h2>导演影响力</h2>
+                <div id="directorChart" class="chart tall"></div>
+            </section>
+            <section class="panel chart-panel">
+                <h2>冷门高分佳片</h2>
+                <div class="table-container">
+                    <table class="mini-table">
+                        <thead><tr><th>电影</th><th>评分</th><th>热度</th></tr></thead>
+                        <tbody id="hiddenGemsTable"><tr><td colspan="3">加载中...</td></tr></tbody>
+                    </table>
+                </div>
+            </section>
+            <section class="panel chart-panel">
+                <h2>高热争议影片</h2>
+                <div class="table-container">
+                    <table class="mini-table">
+                        <thead><tr><th>电影</th><th>评分</th><th>热度</th></tr></thead>
+                        <tbody id="controversialTable"><tr><td colspan="3">加载中...</td></tr></tbody>
+                    </table>
+                </div>
+            </section>
+            <section class="panel chart-panel span-3">
+                <h2>导演与演员合作网络</h2>
+                <div id="networkChart" class="chart tall"></div>
+            </section>
+        </section>
+    </main>
+
+    <script src="js/charts.js?v=grand-hotel-20260612"></script>
+    <script>loadCharts();</script>
+</body>
+</html>

@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Grand Movie Hotel - 登录</title>
+    <link rel="stylesheet" href="css/style.css?v=grand-hotel-20260612">
+</head>
+<body class="login-page">
+    <main class="login-card login-panel">
+        <h1 class="login-title">Grand Movie Hotel</h1>
+        <p class="login-subtitle">◇ 电影数据分析与评分预测系统 ◇</p>
+        <form id="loginForm">
+            <div class="form-group">
+                <label for="username">住客账号</label>
+                <input id="username" name="username" type="text" value="admin" autocomplete="username" required>
+            </div>
+            <div class="form-group">
+                <label for="password">入住密码</label>
+                <input id="password" name="password" type="password" value="123456" autocomplete="current-password" required>
+            </div>
+            <button class="btn" type="submit" style="width:100%;">办理入住</button>
+            <div id="message" class="message"></div>
+        </form>
+    </main>
+    <script src="js/login.js"></script>
+</body>
+</html>

@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Grand Movie Hotel - 电影数据</title>
+    <link rel="stylesheet" href="css/style.css?v=grand-hotel-20260612">
+</head>
+<body>
+    <header class="navbar">
+        <div class="brand">Grand Movie Hotel</div>
+        <nav class="nav-links">
+            <a href="index.html">首页</a>
+            <a class="active" href="movies.html">电影数据</a>
+            <a href="charts.html">可视化分析</a>
+            <a href="predict.html">高分预测</a>
+            <a href="jiangwen.html">电影大师 Agent</a>
+        </nav>
+    </header>
+
+    <main class="container">
+        <h1 class="page-title">酒店电影登记册</h1>
+        <p class="subtitle">按关键词、类型、地区、年份和评分筛选电影，进入详情页查看评论、词云与情感分析。</p>
+
+        <section class="search-panel panel">
+            <div class="search-row">
+                <div class="filter-field wide">
+                    <label for="searchInput">关键词</label>
+                    <input id="searchInput" type="search" placeholder="片名、导演、演员、编剧，例如：星际穿越">
+                </div>
+            </div>
+            <div class="search-row">
+                <div class="filter-field">
+                    <label for="genreMultiSelect">类型</label>
+                    <input id="genreMultiSelect" type="text" placeholder="剧情, 喜剧, 动作">
+                    <div id="genreTags" class="filter-tags"></div>
+                </div>
+                <div class="filter-field">
+                    <label for="countryMultiSelect">地区</label>
+                    <input id="countryMultiSelect" type="text" placeholder="中国, 美国, 日本">
+                    <div id="countryTags" class="filter-tags"></div>
+                </div>
+                <div class="filter-field">
+                    <label for="yearStartFilter">起始年份</label>
+                    <select id="yearStartFilter"><option value="">不限</option></select>
+                </div>
+                <div class="filter-field">
+                    <label for="yearEndFilter">结束年份</label>
+                    <select id="yearEndFilter"><option value="">不限</option></select>
+                </div>
+                <div class="filter-field">
+                    <label for="minRatingFilter">最低评分</label>
+                    <select id="minRatingFilter">
+                        <option value="">不限</option>
+                        <option value="9">9.0+</option>
+                        <option value="8">8.0+</option>
+                        <option value="7">7.0+</option>
+                        <option value="6">6.0+</option>
+                    </select>
+                </div>
+                <div class="filter-field">
+                    <label for="maxRatingFilter">最高评分</label>
+                    <select id="maxRatingFilter">
+                        <option value="">不限</option>
+                        <option value="10">10</option>
+                        <option value="9">9.0</option>
+                        <option value="8">8.0</option>
+                    </select>
+                </div>
+            </div>
+            <div class="search-row">
+                <div class="filter-actions">
+                    <button id="searchButton" class="btn" type="button">查询登记</button>
+                    <button id="resetButton" class="btn secondary" type="button">重置筛选</button>
+                </div>
+                <div class="filter-stats" id="filterStats"></div>
+            </div>
+        </section>
+
+        <section class="movie-panel">
+            <div class="movie-header">
+                <h2>电影登记册</h2>
+                <div class="pagination-info" id="paginationInfo"></div>
+            </div>
+
+            <div id="movieTableContainer" class="table-container table-panel">
+                <table id="movieTable" class="movie-table">
+                    <thead>
+                        <tr>
+                            <th>电影名</th>
+                            <th>年份</th>
+                            <th>类型</th>
+                            <th>地区</th>
+                            <th>导演</th>
+                            <th>主演</th>
+                            <th>评分</th>
+                            <th>评价人数</th>
+                            <th>操作</th>
+                        </tr>
+                    </thead>
+                    <tbody id="movieTableBody">
+                        <tr><td colspan="9" class="loading">正在加载电影数据...</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="pagination" id="pagination">
+                <button id="prevPage" class="btn secondary" disabled>上一页</button>
+                <span id="pageNumbers"></span>
+                <button id="nextPage" class="btn secondary" disabled>下一页</button>
+            </div>
+        </section>
+
+        <section class="analysis-layout">
+            <div class="panel">
+                <h2 id="commentsTitle">精选评论</h2>
+                <div id="commentsList" class="comments-list">请选择一部电影查看评论。</div>
+            </div>
+            <div class="panel">
+                <h2 id="wordcloudTitle">词云分析</h2>
+                <div id="wordCloud" class="word-cloud">请选择一部电影查看词云。</div>
+            </div>
+        </section>
+    </main>
+
+    <script src="js/movies.js?v=grand-hotel-20260612"></script>
+</body>
+</html>
